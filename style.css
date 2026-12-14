@@ -173,7 +173,7 @@ nav ul {
 .container {
     max-width: 1200px;
     margin: 0 auto;
-    padding: 40px 24px 80px;
+    padding: 40px 24px 200px;
 }
 
 /* Hero блок */
@@ -416,6 +416,46 @@ nav ul {
 }
 
 /* Фильтры и сетка достопримечательностей */
+/* Полоса-заголовок страницы (как hero-акцент) */
+.page-stripe {
+    background: linear-gradient(135deg, var(--baltic-deep) 0%, var(--baltic-mid) 100%);
+    color: #fff;
+    padding: 34px 0;
+    margin-bottom: 8px;
+    box-shadow: var(--shadow-sm);
+}
+
+.page-stripe-inner {
+    padding-top: 0;
+    padding-bottom: 0;
+}
+
+.page-stripe-label {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+}
+
+.page-stripe h2 {
+    font-size: 2rem;
+    line-height: 1.2;
+    margin-bottom: 8px;
+    font-weight: 800;
+    color: #fff;
+}
+
+.page-stripe p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.02rem;
+    max-width: 760px;
+}
+
 .filter-bar {
     display: flex;
     gap: 10px;
@@ -708,10 +748,12 @@ footer {
     padding: 36px 24px;
     text-align: center;
     font-size: 0.94rem;
+    margin-top:auto;
 }
 
 footer strong {
     color: #fff;
+    margin-top: auto;
 }
 
 /* Адаптивность */
@@ -804,6 +846,13 @@ footer strong {
         padding: 18px 18px;
         align-items: flex-start;
     }
+
+    .page-stripe {
+        padding: 26px 0;
+    }
+    .page-stripe h2 {
+        font-size: 1.7rem;
+    }
 }
 
 @media (max-width: 600px) {
@@ -853,6 +902,16 @@ footer strong {
 
     .section-header p {
         font-size: 0.96rem;
+    }
+
+    .page-stripe {
+        padding: 22px 0;
+    }
+    .page-stripe h2 {
+        font-size: 1.45rem;
+    }
+    .page-stripe p {
+        font-size: 0.95rem;
     }
 
     .transport-grid {
@@ -938,6 +997,7 @@ footer strong {
     footer {
         padding: 28px 16px;
         font-size: 0.9rem;
+        margin-top: auto;
     }
 }
 
