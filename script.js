@@ -1,6 +1,16 @@
 document.addEventListener("DOMContentLoaded", () => {
     const tabBtns = document.querySelectorAll(".tab-btn");
     const sections = document.querySelectorAll(".page-section");
+    const menuToggle = document.getElementById("menu-toggle");
+    const mainNav = document.getElementById("main-nav");
+
+    function setMenu(open) {
+        if (!menuToggle || !mainNav) return;
+        menuToggle.classList.toggle("open", open);
+        mainNav.classList.toggle("open", open);
+        menuToggle.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.classList.toggle("menu-open", open);
+    }
 
     function switchTab(targetId) {
         tabBtns.forEach(btn => {
@@ -9,6 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sections.forEach(sec => {
             sec.classList.toggle("active", sec.id === targetId);
         });
+        setMenu(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -18,10 +29,25 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // Кнопки перехода внутри страниц
+    if (menuToggle) {
+        menuToggle.addEventListener("click", () => {
+            const isOpen = menuToggle.classList.contains("open");
+            setMenu(!isOpen);
+        });
+    }
+
+    window.addEventListener("resize", () => {
+        if (window.innerWidth > 900) setMenu(false);
+    });
+
+    // Кнопки-переходы внутри страниц
     document.querySelectorAll("[data-goto]").forEach(el => {
-        el.addEventListener("click", () => {
-            switchTab(el.dataset.goto);
+        el.addEventListener("click", (e) => {
+            const target = el.dataset.goto;
+            if (target) {
+                e.preventDefault();
+                switchTab(target);
+            }
         });
     });
 
