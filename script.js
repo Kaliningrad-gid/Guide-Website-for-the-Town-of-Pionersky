@@ -12,6 +12,25 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.toggle("menu-open", open);
     }
 
+    // На телефонах картинки с loading="lazy" внутри скрытых вкладок
+    // (display: none) часто остаются незагруженными после переключения.
+    // При открытии вкладки принудительно догружаем её изображения.
+    function forceLoadImages(section) {
+        if (!section) return;
+        section.querySelectorAll('img[loading="lazy"]').forEach(img => {
+            const src = img.getAttribute("src");
+            if (!src) return;
+            img.loading = "eager";
+            if (img.complete && img.naturalWidth > 0) return;
+            if (src.startsWith("data:")) {
+                img.src = src;
+            } else {
+                const sep = src.includes("?") ? "&" : "?";
+                img.src = src + sep + "_tabload=" + Date.now();
+            }
+        });
+    }
+
     function switchTab(targetId) {
         tabBtns.forEach(btn => {
             btn.classList.toggle("active", btn.dataset.target === targetId);
@@ -19,6 +38,7 @@ document.addEventListener("DOMContentLoaded", () => {
         sections.forEach(sec => {
             sec.classList.toggle("active", sec.id === targetId);
         });
+        forceLoadImages(document.getElementById(targetId));
         setMenu(false);
         window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -68,6 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
                     card.style.display = "none";
                 }
             });
+            // Карточки, скрытые фильтром, тоже догружаем после показа
+            forceLoadImages(document.getElementById("places"));
         });
     });
 
@@ -100,4 +122,7 @@ document.addEventListener("DOMContentLoaded", () => {
             closeLightbox();
         }
     });
+
+    // Догружаем картинки уже активной вкладки (например, после перезагрузки)
+    forceLoadImages(document.querySelector(".page-section.active"));
 });
