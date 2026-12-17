@@ -302,6 +302,40 @@ nav ul {
     border: 1px solid var(--border-soft);
 }
 
+.transport-card--with-photo {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.transport-media {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+    background: #dbe7ef;
+}
+
+.transport-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.35s ease;
+}
+
+.transport-card--with-photo:hover .transport-photo {
+    transform: scale(1.02);
+}
+
+.transport-body {
+    padding: 24px 28px 28px;
+}
+
 .transport-icon {
     width: 46px;
     height: 46px;
@@ -549,7 +583,7 @@ nav ul {
 
 .place-content h3,
 .story-body h3,
-.cafe-header-art h3,
+.cafe-media h3,
 .hero h1 {
     overflow-wrap: anywhere;
 }
@@ -589,23 +623,48 @@ nav ul {
     flex-direction: column;
 }
 
-.cafe-header-art {
+.cafe-media {
+    position: relative;
     height: 170px;
+    overflow: hidden;
     background: linear-gradient(135deg, #1D638A 0%, #2B5B44 100%);
     color: #fff;
     padding: 24px;
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    position: relative;
 }
 
-.cafe-card:nth-child(2) .cafe-header-art {
+.cafe-card:nth-child(2) .cafe-media {
     background: linear-gradient(135deg, #0F3D5E 0%, #D9822B 100%);
 }
 
-.cafe-card:nth-child(3) .cafe-header-art {
+.cafe-card:nth-child(3) .cafe-media {
     background: linear-gradient(135deg, #2B5B44 0%, #1D638A 100%);
+}
+
+.cafe-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    cursor: zoom-in;
+    transition: transform 0.3s ease;
+}
+
+.cafe-card:hover .cafe-photo {
+    transform: scale(1.03);
+}
+
+.cafe-media::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(15, 61, 94, 0.08) 18%, rgba(15, 61, 94, 0.74) 100%);
+    pointer-events: none;
 }
 
 .cafe-cuisine {
@@ -617,11 +676,14 @@ nav ul {
     border-radius: 20px;
     font-size: 0.82rem;
     font-weight: 600;
+    z-index: 1;
 }
 
-.cafe-header-art h3 {
+.cafe-media h3 {
     font-size: 1.45rem;
     font-weight: 800;
+    position: relative;
+    z-index: 1;
 }
 
 .cafe-body {
@@ -923,6 +985,18 @@ footer strong {
         padding: 22px 18px;
     }
 
+    .transport-card--with-photo {
+        padding: 0;
+    }
+
+    .transport-media {
+        height: 220px;
+    }
+
+    .transport-body {
+        padding: 20px 18px 22px;
+    }
+
     .story-img {
         min-height: 190px;
         height: 220px;
@@ -953,12 +1027,12 @@ footer strong {
         padding: 18px 16px;
     }
 
-    .cafe-header-art {
+    .cafe-media {
         height: 140px;
         padding: 18px;
     }
 
-    .cafe-header-art h3 {
+    .cafe-media h3 {
         font-size: 1.28rem;
     }
 
