@@ -27,12 +27,17 @@ html {
     scroll-behavior: smooth;
 }
 
+.page-section {
+    scroll-margin-top: 88px;
+}
+
 body {
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
     background-color: var(--bg-sand);
     color: var(--text-dark);
     line-height: 1.6;
     overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
 }
 
 body.menu-open {
@@ -42,6 +47,15 @@ body.menu-open {
 img {
     max-width: 100%;
     height: auto;
+    display: block;
+}
+
+.hero > div,
+.story-body,
+.place-content,
+.cafe-body,
+.transport-body {
+    min-width: 0;
 }
 
 button {
@@ -93,6 +107,7 @@ nav ul {
     display: flex;
     list-style: none;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .tab-btn {
@@ -187,9 +202,13 @@ nav ul {
     margin-bottom: 48px;
     box-shadow: var(--shadow-md);
     display: grid;
-    grid-template-columns: 1.2fr 1fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
     gap: 36px;
     align-items: center;
+    min-width: 0;
+}
+
+.hero > * {
     min-width: 0;
 }
 
@@ -289,7 +308,7 @@ nav ul {
 /* Блок Как добраться */
 .transport-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
     gap: 24px;
     margin-bottom: 56px;
 }
@@ -385,11 +404,11 @@ nav ul {
     box-shadow: var(--shadow-sm);
     border: 1px solid var(--border-soft);
     display: grid;
-    grid-template-columns: 380px 1fr;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
 }
 
 .story-card.reverse {
-    grid-template-columns: 1fr 380px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
 }
 
 .story-card.reverse .story-img {
@@ -517,7 +536,7 @@ nav ul {
 
 .places-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
     gap: 26px;
 }
 
@@ -593,6 +612,15 @@ nav ul {
     font-size: 0.96rem;
 }
 
+.place-content p,
+.story-body p,
+.transport-card p,
+.cafe-body p,
+.recommend-banner,
+footer {
+    overflow-wrap: anywhere;
+}
+
 .recommend-banner {
     margin-top: 40px;
     background: var(--baltic-light);
@@ -606,10 +634,19 @@ nav ul {
     gap: 16px;
 }
 
+.recommend-banner > div {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.recommend-banner .btn-primary {
+    white-space: nowrap;
+}
+
 /* Кафе */
 .cafe-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr));
     gap: 28px;
 }
 
@@ -721,7 +758,7 @@ nav ul {
 /* Галерея фото */
 .gallery-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
     gap: 20px;
 }
 
@@ -801,6 +838,7 @@ nav ul {
     border-radius: 50%;
     font-size: 1.3rem;
     cursor: pointer;
+    line-height: 1;
 }
 
 /* Подвал */
@@ -840,6 +878,9 @@ footer strong {
 
     nav.open {
         display: block;
+        max-height: calc(100vh - 72px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
     }
 
     nav ul {
@@ -890,7 +931,7 @@ footer strong {
     }
 
     .places-grid {
-        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
         gap: 18px;
     }
 
@@ -900,13 +941,18 @@ footer strong {
     }
 
     .gallery-grid {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
         gap: 16px;
     }
 
     .recommend-banner {
         padding: 18px 18px;
         align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .recommend-banner .btn-primary {
+        width: 100%;
     }
 
     .page-stripe {
@@ -1008,6 +1054,17 @@ footer strong {
 
     .filter-bar {
         gap: 8px;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding-bottom: 6px;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .filter-chip {
+        flex: 0 0 auto;
+        white-space: nowrap;
     }
 
     .filter-chip {
@@ -1088,5 +1145,44 @@ footer strong {
 
     .logo-badge {
         display: none;
+    }
+
+    .section-header h2 {
+        font-size: 1.4rem;
+    }
+
+    .story-body {
+        padding: 18px 16px;
+    }
+
+    .cafe-media {
+        height: 130px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 360px) {
+    .container {
+        padding: 20px 12px 48px;
+    }
+
+    .nav-container {
+        padding: 10px 12px;
+    }
+
+    .hero {
+        padding: 20px 14px;
+    }
+
+    .transport-card,
+    .place-content,
+    .cafe-body,
+    .story-body {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .lightbox-caption {
+        font-size: 0.95rem;
     }
 }
