@@ -12,22 +12,18 @@ document.addEventListener("DOMContentLoaded", () => {
         document.body.classList.toggle("menu-open", open);
     }
 
-    // На телефонах картинки с loading="lazy" внутри скрытых вкладок
-    // (display: none) часто остаются незагруженными после переключения.
-    // При открытии вкладки принудительно догружаем её изображения.
+    // Дополнительная страховка: если картинка всё же не загрузилась
+    // (например, из-за кэша телефона), перезапускаем её загрузку
+    // без изменения URL — файл возьмётся из браузерного кэша.
     function forceLoadImages(section) {
         if (!section) return;
-        section.querySelectorAll('img[loading="lazy"]').forEach(img => {
+        section.querySelectorAll("img").forEach(img => {
+            if (img.complete && img.naturalWidth > 0) return;
             const src = img.getAttribute("src");
             if (!src) return;
-            img.loading = "eager";
-            if (img.complete && img.naturalWidth > 0) return;
-            if (src.startsWith("data:")) {
-                img.src = src;
-            } else {
-                const sep = src.includes("?") ? "&" : "?";
-                img.src = src + sep + "_tabload=" + Date.now();
-            }
+            img.removeAttribute("src");
+            void img.offsetWidth;
+            img.setAttribute("src", src);
         });
     }
 
